@@ -2,7 +2,7 @@
 #include "EEPROMAnything.h"
 
 #define SerialPort Serial
-#define Baudrate 115200
+#define Baudrate 9600
 
 SerialCommand sCmd(SerialPort);
 
