@@ -33,6 +33,9 @@ void blinkSequenceSetup();
 void setup()
 {
   SerialPort.begin(Baudrate);
+  while (!Serial) {
+    ;
+  }
 
   // Commands
   sCmd.addCommand("set", onSet);
