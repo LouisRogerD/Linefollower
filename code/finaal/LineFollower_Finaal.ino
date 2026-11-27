@@ -46,7 +46,7 @@ float debugPosition;
 void setup()
 {
   SerialPort.begin(Baudrate);
-  while (!Serial) {
+  while (!Serial1) {
     ;
   }
 
