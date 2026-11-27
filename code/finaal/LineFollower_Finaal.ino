@@ -46,6 +46,9 @@ float debugPosition;
 void setup()
 {
   SerialPort.begin(Baudrate);
+  while (!Serial) {
+    ;
+  }
 
   sCmd.addCommand("set", onSet);
   sCmd.addCommand("debug", onDebug);
