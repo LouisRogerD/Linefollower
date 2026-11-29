@@ -34,4 +34,4 @@ Kd: 0.25
 Alpha: 0.7
 
 ### start/stop button
-Er is geen fysieke knop met een start/stop functie, dit wordt gedaan via de draadloze communicatie en een run on en run off commando. Ook zal de Linefollower stoppen als er geen duidelijke zwarte lijn aanwezig is
+Er is een fysieke drukknop op de robot gemonteerd die als de functie van run on uitvoert. Dit voor moest de draadloze communicatie wegvallen.
