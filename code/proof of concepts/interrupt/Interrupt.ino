@@ -1,7 +1,7 @@
 const int buttonPin = 2;
-const int ledPin    = 6;
+const int ledPin = 6;
 
-volatile bool running = true;      
+volatile bool running = true;
 
 unsigned long previousMillis = 0;
 const long interval = 500;
@@ -18,19 +18,21 @@ void setup() {
 void loop() {
   if (running) {
     unsigned long currentMillis = millis();
+
     if (currentMillis - previousMillis >= interval) {
       previousMillis = currentMillis;
-      digitalWrite(ledPin, !digitalRead(ledPin)); // toggle LED
+      digitalWrite(ledPin, !digitalRead(ledPin));
     }
   } else {
-    digitalWrite(ledPin, LOW); // LED uit
+    digitalWrite(ledPin, LOW);
   }
 }
 
 void stopLed() {
   unsigned long currentTime = millis();
+
   if (currentTime - lastButtonTime > 50) {
-    running = false;
+    running = !running;  // Wissel tussen starten en stoppen
     lastButtonTime = currentTime;
   }
 }
