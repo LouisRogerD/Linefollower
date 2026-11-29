@@ -5,7 +5,7 @@
 |----------|----|------------|-----------|---------|------|---------|
 |         1|Aslong DC-Transmissiemotor    |JGA12-N20-30 - 6V - 500RPM                  |  nieuw   |3.85           |2     |7.70     |
 |         2|8x IR Lijn Tracking Module    |ICGOCIC: QTR-8A namaak                      |  nieuw   |2.75           |1     |2.75     |
-|         3|Dual Motor Driver             |TB6612FNG                                   |  nieuw   |3.52           |2     |7.04     |
+|         3|Dual Motor Driver             |TB6612FNG                                   |  nieuw   |3.52           |1     |3.52     |
 |         4|Wielen                        |Pololu Wheel 60×8mm Pair - Blue             |  recup   |1.10           |2     |2.20     |
 |         5|HC-05 Wireless Module         |RS232                                       |  nieuw   |3.44           |1     |3.44     |
 |         6|Arduino Leonardo              |atmega32u4                                  |  nieuw   |16.72          |1     |16.72    |
@@ -13,5 +13,5 @@
 |         8|Batterijhouder                |Batterijhouder met 2 pinnen                 |  nieuw   |2.32           |1     |2.32     |
 |         9|Soldeerbord                   |PCB Board Prototype Kit                     |  recup   |0.32           |1     |0.32     |
 |        10|Kabels                        |Jumper wires, male to male en male to female|  recup   |1.40           |1     |1.40     |
-|    Totaal|                              |                                            |          |               |      |45.4     |
-|    Bijkomend kosten| Verzendkosten en batterijlader   |                   |          |               |                 |19.1     |
+|    Totaal|                              |                                            |          |               |      |41.9     |
+|    Bijkomend kosten| Verzendkosten en batterijlader   |                   |          |               |                 |19.2     |
