@@ -11,12 +11,12 @@ Verbind de arduino met de PC. Selecteer de juiste com poort en het juiste bord. 
 En dat de seriele monitor op Both NL & CR staat.
 
 **Stap 4**
-Soldeer alle componenten op de printplaat zoals op de elektrische schema's
+Soldeer alle componenten op een printplaat met een lay-out die logisch lijkt: de motoren achteraan aan de zijkanten; de batterijhouder en batterijen ook best achteraan aangezien ze het zwaarst zijn; de arduino, startknop en bluetooth module waar er plaats is; de QTR-8A sensor onderaan het bord aan de voorkant zodat het naar de vloer kijkt. Voor het bedraden volg je het schema onder technische tekeningen.
 Voorzie 10 male headers op de pcb voor het connectoren met de sensor via dupont draadjes. Voorzie ook de nodige female headers voor de arduino, motor driver, bluetooth module zodat je eenvoudig kan verwisselen indien kapot.
 
 **Stap 5**
 Test ofdat alles werkt na het solderen, de commands, het eeprom geheugen, de knop.
-Controleer ofdat de motoren in de juiste richting draait, maak gebruik van het test blad
+Controleer ofdat de motoren in de juiste richting draait, test met behulp van een testblad. Hiervoor kan je onder parcours de testbaan.pdf afdrukken.
 
 **Stap 6**
 Calibreer de sensor door linefollower op zwarte lijn te plaatsen en via Seriele Bluetooth terminal calibrate black te sturen.
@@ -30,7 +30,7 @@ Gebruik nu de commands voor kp = 1 , diff = 0,1 , ki en kd = 0, power = 100.
 Controleer met debug of er nergen Nan staat.
 
 **Stap 9**
-Test nu ofdat de motoren in de juiste richting draait door middel van het test blad. In het midden => beiden draaien vooruit
+Test nu ofdat de motoren in de juiste richting draait door middel van het test blad uit stap 5. In het midden => beiden draaien vooruit
 Links => Linkerwiel sneller dan rechter of rechter draait trager/achteruit.
 Rechts => Rechterwiel sneller dan linker of linker draait trager/achteruit. Afhankerlijk van je diff zal hij trager of achteruit gaan.
 
