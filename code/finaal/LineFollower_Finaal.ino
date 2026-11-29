@@ -1,7 +1,8 @@
+
 #include "SerialCommand.h"
 #include "EEPROMAnything.h"
 
-#define SerialPort Serial1
+#define SerialPort Serial
 #define Baudrate 9600
 
 SerialCommand sCmd(SerialPort);
@@ -10,8 +11,7 @@ bool run;
 unsigned long previous, calculationTime;
 float iTerm;
 float lastErr;
-float filteredDeriv = 0; 
-
+float filteredDeriv = 0;
 
 const int sensor[] = {A0, A1, A2, A3, A4, A5};
 
@@ -25,6 +25,10 @@ const int PWMB = 5;
 
 const int STBY = 8;
 
+// Fysieke startknop
+const int START_BUTTON = 13;
+bool lastButtonState = HIGH;
+
 struct param_t
 {
   unsigned long cycleTime;
@@ -37,7 +41,6 @@ struct param_t
   float ki;
   float kd;
   float dAlpha;
-  /* andere parameters die in het eeprom geheugen moeten opgeslagen worden voeg je hier toe ... */
 } params;
 
 int normalised[6];
@@ -46,7 +49,7 @@ float debugPosition;
 void setup()
 {
   SerialPort.begin(Baudrate);
-  while (!Serial1) {
+  while (!Serial) {
     ;
   }
 
@@ -58,7 +61,8 @@ void setup()
 
   EEPROM_readAnything(0, params);
 
-  pinMode(13, OUTPUT);
+  // Startknop instellen
+  pinMode(START_BUTTON, INPUT_PULLUP);
 
   pinMode(AIN1, OUTPUT);
   pinMode(AIN2, OUTPUT);
@@ -67,8 +71,9 @@ void setup()
   pinMode(BIN1, OUTPUT);
   pinMode(BIN2, OUTPUT);
   pinMode(PWMB, OUTPUT);
+
   pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);   // H-brug aan
+  digitalWrite(STBY, HIGH);
 
   SerialPort.println("ready");
 }
@@ -76,32 +81,50 @@ void setup()
 void loop()
 {
   sCmd.readSerial();
- 
+
+  // Fysieke startknop controleren
+  bool buttonState = digitalRead(START_BUTTON);
+
+  if (lastButtonState == HIGH && buttonState == LOW)
+  {
+    run = true;
+    iTerm = 0;
+    lastErr = 0;
+  }
+
+  lastButtonState = buttonState;
+
   unsigned long current = micros();
+
   if (current - previous >= params.cycleTime)
   {
     previous = current;
-    
+
     /* code die cyclisch moet uitgevoerd worden programmeer je hier ... */
 
     for (int i = 0; i < 6; i++)
     {
-      normalised[i] = map(analogRead(sensor[i]), params.black[i], params.white[i], 0, 1000);
+      normalised[i] = map(analogRead(sensor[i]),
+                          params.black[i],
+                          params.white[i], 0, 1000);
     }
 
     float position;
     int index = 0;
-    for (int i = 1; i < 6; i++)if (normalised[i] < normalised[index]) index = i;
 
-    if(normalised[index] > 800) run = false;
-    
+    for (int i = 1; i < 6; i++)
+      if (normalised[i] < normalised[index])
+        index = i;
+
+    if (normalised[index] > 800) run = false;
+
     if (index == 0) position = -30;
     else if (index == 5) position = 30;
     else
-    { 
+    {
       int sNul = normalised[index];
-      int sMinEen = normalised[index-1];
-      int sPlusEen = normalised[index+1];
+      int sMinEen = normalised[index - 1];
+      int sPlusEen = normalised[index + 1];
 
       float b = sPlusEen - sMinEen;
       b = b / 2;
@@ -116,50 +139,59 @@ void loop()
     }
 
     debugPosition = position;
-    
-    /*p regeling */
+
+    /* P regeling */
     float error = -position;
     float output = error * params.kp;
 
-    /*i regeling */
-    if (run) {
-    iTerm += params.ki * error;
-    iTerm = constrain(iTerm, -510, 510);
-    output += iTerm;
-    }   
-    else {
-    iTerm = 0;  // iterm resetten bij stoppen
+    /* I regeling */
+    if (run)
+    {
+      iTerm += params.ki * error;
+      iTerm = constrain(iTerm, -510, 510);
+      output += iTerm;
+    }
+    else
+    {
+      iTerm = 0;
     }
 
-    /* d regeling*/
-
+    /* D regeling */
     float rawDeriv = error - lastErr;
-    filteredDeriv = filteredDeriv * params.dAlpha + rawDeriv * (1.0 - params.dAlpha);
+
+    filteredDeriv = filteredDeriv * params.dAlpha
+                  + rawDeriv * (1.0 - params.dAlpha);
+
     output += params.kd * filteredDeriv;
     lastErr = error;
 
     output += iTerm;
 
-  
-    /* aansturen motoren */
+    /* Aansturen motoren */
     output = constrain(output, -510, 510);
 
     int powerLeft = 0;
     int powerRight = 0;
 
-    if (run) if (output >= 0)
+    if (run)
     {
-      powerLeft = constrain(params.power + params.diff * output, -255, 255);
-      powerRight = constrain(powerLeft - output, -255, 255);
-      powerLeft = powerRight + output;
-    }
-    else //negatieve waardes van pos
-    {
-      powerRight = constrain(params.power - params.diff * output, -255, 255);
-      powerLeft = constrain(powerRight + output, -255, 255);
-      powerRight = powerLeft - output;
-    }
+      if (output >= 0)
+      {
+        powerLeft = constrain(params.power + params.diff * output,
+                               -255, 255);
 
+        powerRight = constrain(powerLeft - output, -255, 255);
+        powerLeft = powerRight + output;
+      }
+      else
+      {
+        powerRight = constrain(params.power - params.diff * output,
+                                -255, 255);
+
+        powerLeft = constrain(powerRight + output, -255, 255);
+        powerRight = powerLeft - output;
+      }
+    }
 
     // Rechts
     digitalWrite(BIN1, powerRight > 0 ? HIGH : LOW);
@@ -170,13 +202,12 @@ void loop()
     digitalWrite(AIN2, powerLeft > 0 ? HIGH : LOW);
     digitalWrite(AIN1, powerLeft < 0 ? HIGH : LOW);
     analogWrite(PWMA, abs(powerLeft));
-
-    
-
   }
 
   unsigned long difference = micros() - current;
-  if (difference > calculationTime) calculationTime = difference;
+
+  if (difference > calculationTime)
+    calculationTime = difference;
 }
 
 void onUnknownCommand(char *command)
@@ -189,42 +220,36 @@ void onUnknownCommand(char *command)
 void onSet()
 {
   char* param = sCmd.next();
-  char* value = sCmd.next();  
-  
+  char* value = sCmd.next();
+
   if (strcmp(param, "cycle") == 0)
   {
     long newCycleTime = atol(value);
-    float ratio = ((float) newCycleTime) / ((float) params.cycleTime);
+    float ratio = ((float)newCycleTime) / ((float)params.cycleTime);
 
     params.ki *= ratio;
     params.kd /= ratio;
 
     params.cycleTime = newCycleTime;
   }
-
   else if (strcmp(param, "ki") == 0)
   {
-    float cycleTimeInSec = ((float) params.cycleTime) / 1000000;
+    float cycleTimeInSec = ((float)params.cycleTime) / 1000000;
     params.ki = atof(value) * cycleTimeInSec;
   }
-
   else if (strcmp(param, "kd") == 0)
   {
-    float cycleTimeInSec = ((float) params.cycleTime) / 1000000;
+    float cycleTimeInSec = ((float)params.cycleTime) / 1000000;
     params.kd = atof(value) / cycleTimeInSec;
   }
-
   else if (strcmp(param, "dAlpha") == 0)
   {
     params.dAlpha = atof(value);
   }
-
   else if (strcmp(param, "power") == 0) params.power = atol(value);
   else if (strcmp(param, "diff") == 0) params.diff = atof(value);
   else if (strcmp(param, "kp") == 0) params.kp = atof(value);
 
-  /* parameters een nieuwe waarde geven via het set commando doe je hier ... */
-  
   EEPROM_writeAnything(0, params);
 }
 
@@ -232,8 +257,7 @@ void onDebug()
 {
   SerialPort.print("cycle time: ");
   SerialPort.println(params.cycleTime);
-  
-  /*parameters weergeven met behulp van het debug commando doe je hier ... */
+
   SerialPort.print("black: ");
   for (int i = 0; i < 6; i++)
   {
@@ -252,10 +276,10 @@ void onDebug()
 
   SerialPort.print("normalised values: ");
   for (int i = 0; i < 6; i++)
-    {
-      SerialPort.print(normalised[i]);
-      SerialPort.print(" ");
-    }
+  {
+    SerialPort.print(normalised[i]);
+    SerialPort.print(" ");
+  }
   SerialPort.println(" ");
 
   SerialPort.print("positie:");
@@ -263,12 +287,14 @@ void onDebug()
 
   SerialPort.print("power: ");
   SerialPort.println(params.power);
+
   SerialPort.print("diff: ");
   SerialPort.println(params.diff);
+
   SerialPort.print("kp: ");
   SerialPort.println(params.kp);
 
-  float cycleTimeInSec = ((float) params.cycleTime) / 1000000;
+  float cycleTimeInSec = ((float)params.cycleTime) / 1000000;
 
   float ki = params.ki / cycleTimeInSec;
   SerialPort.print("ki: ");
@@ -283,10 +309,11 @@ void onDebug()
 
   SerialPort.print("calculation time: ");
   SerialPort.println(calculationTime);
+
   calculationTime = 0;
 }
 
-/*Sensor kalibreren op welke waarde wit/zwart zijn*/
+/* Sensor kalibreren op welke waarde wit/zwart zijn */
 void onCalibrate()
 {
   char* param = sCmd.next();
@@ -294,28 +321,37 @@ void onCalibrate()
   if (strcmp(param, "black") == 0)
   {
     SerialPort.print("start calibrating black... ");
-    for (int i = 0; i < 6; i++) params.black[i]=analogRead(sensor[i]);
+
+    for (int i = 0; i < 6; i++)
+      params.black[i] = analogRead(sensor[i]);
+
     SerialPort.println("done");
   }
   else if (strcmp(param, "white") == 0)
   {
-    SerialPort.print("start calibrating white... ");    
-    for (int i = 0; i < 6; i++) params.white[i]=analogRead(sensor[i]);  
-    SerialPort.println("done");      
+    SerialPort.print("start calibrating white... ");
+
+    for (int i = 0; i < 6; i++)
+      params.white[i] = analogRead(sensor[i]);
+
+    SerialPort.println("done");
   }
 
   EEPROM_writeAnything(0, params);
 }
 
-void onRun() 
+void onRun()
 {
   char* parameter = sCmd.next();
-  char* value = sCmd.next();
-  if(strcmp(parameter, "on") == 0) 
+
+  if (strcmp(parameter, "on") == 0)
   {
     run = true;
     iTerm = 0;
     lastErr = 0;
   }
-  else run = false;
+  else
+  {
+    run = false;
+  }
 }
