@@ -27,11 +27,11 @@ Er zijn 2 commando's voor de kalibratie waaronder één voor wit te kalibreren v
 De robot rijdt stabiel met volgende parameters:
 Cycle time: 2500 
 Power: 200 
-Siff: 0.48
+Diff: 0.48
 Kp: 14
 Ki: 0.03
 Kd: 0.25
-Alpha: 0.7
+dAlpha: 0.7
 
 ### start/stop button
 Er is een fysieke drukknop op de robot gemonteerd die als de functie van run on uitvoert. Dit voor moest de draadloze communicatie wegvallen.
