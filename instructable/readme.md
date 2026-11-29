@@ -7,7 +7,7 @@ Bestel alle componenten uit de bill of materials
 Test alle componenten aan de hand van de proof of concepts.
 
 **Stap 3**
-Verbind de arduino met de PC. Selecteer de juiste com poort en het juiste bord. Druk op uploaden. Zorg dat de seriele monitor in arduino IDE op de juiste baudrate staat (115200).
+Verbind de arduino met de PC. Selecteer de juiste com poort en het juiste bord. Druk op uploaden. Zorg dat de seriele monitor in arduino IDE op de juiste baudrate staat (9600).
 En dat de seriele monitor op Both NL & CR staat.
 
 **Stap 4**
