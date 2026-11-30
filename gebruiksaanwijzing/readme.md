@@ -9,8 +9,8 @@ De app waarmee we verbinden met de Linefollower is de "Serial Bluetooth Terminal
 
 #### commando's
 debug [on/off] : Toon eenmaalig de debug waardes
-run off : Start de linefollower 
-run on : Stopt de linefollower
+run on : Start de linefollower 
+run off : Stopt de linefollower
 set cycle [µs] : Stelt de cyclus tijd in 
 set power [0..255] : Stelt de power in (255 => 8.4V) 
 set diff [0..1] : Stelt de diff in
