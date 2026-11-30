@@ -3,7 +3,7 @@
 
 const int sensorPins[6] = {A0, A1, A2, A3, A4, A5};
 int sensorValues[6];
-const int IRpin = 8;
+const int IRpin = 2;
 
 void setup() {
   Serial.begin(9600);
