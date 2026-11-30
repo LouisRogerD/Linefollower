@@ -11,7 +11,7 @@ Verbind de arduino met de PC. Selecteer de juiste com poort en het juiste bord. 
 En dat de seriele monitor op Both NL & CR staat.
 
 **Stap 4**
-Soldeer alle componenten op een printplaat met een lay-out die logisch lijkt: de motoren achteraan aan de zijkanten; de batterijhouder en batterijen ook best achteraan aangezien ze het zwaarst zijn; de arduino, startknop en bluetooth module waar er plaats is; de QTR-8A sensor onderaan het bord aan de voorkant zodat het naar de vloer kijkt. Voor het bedraden volg je het schema onder technische tekeningen.
+Soldeer alle componenten op een printplaat volgens het technisch schema: de motoren achteraan aan de zijkanten; de batterijhouder en batterijen ook best achteraan aangezien ze het zwaarst zijn; de arduino, startknop en bluetooth module waar er plaats is; de QTR-8A sensor onderaan het bord aan de voorkant zodat het naar de vloer kijkt. Voor het bedraden volg je het schema onder technische tekeningen.
 Voorzie 10 male headers op de pcb voor het connectoren met de sensor via dupont draadjes. Voorzie ook de nodige female headers voor de arduino, motor driver, bluetooth module zodat je eenvoudig kan verwisselen indien kapot.
 
 **Stap 5**
