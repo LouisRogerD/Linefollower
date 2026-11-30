@@ -34,4 +34,4 @@ Kd: 0.25
 dAlpha: 0.7
 
 ### start/stop button
-Er is een fysieke drukknop op de robot gemonteerd die als de functie van run on uitvoert. Dit voor moest de draadloze communicatie wegvallen.
+Er is een fysieke drukknop op de robot gemonteerd, voor het starten van de robot. Het voert hetzelfde commado van run on uit voor het geval dat de draadloze communicatie malfunctioneerd.
