@@ -25,7 +25,7 @@ const int PWMB = 5;
 const int STBY = 8;
 
 // Fysieke startknop
-const int START_BUTTON = 13;
+const int START_BUTTON = 3;
 bool lastButtonState = HIGH;
 
 struct param_t
