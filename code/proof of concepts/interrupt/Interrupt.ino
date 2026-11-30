@@ -1,5 +1,5 @@
 const int buttonPin = 2;
-const int ledPin = 6;
+const int ledPin = 4;
 
 volatile bool running = true;
 
