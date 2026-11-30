@@ -12,7 +12,7 @@ bool ledState = false;
 bool run = true; // LED actief
 
 // Fysieke start/stopknop
-const int BUTTON_PIN = 13;
+const int BUTTON_PIN = 3;
 bool lastButtonState = HIGH;
 
 // Magic number om EEPROM geldigheid te detecteren
