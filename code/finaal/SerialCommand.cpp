@@ -78,16 +78,20 @@ void SerialCommand::readSerial()
 		serial->print(inChar);   // Echo back to serial stream
 		#endif
 		
-		if (inChar==term)      // Check for the terminator (default '\r') meaning end of command
+		if (inChar=='\r' || inChar=='\n')      // Check for the terminator (default '\r') meaning end of command
 		{
 			#ifdef SERIALCOMMANDDEBUG
 			serial->print("Received: "); 
 			serial->println(buffer);
 		        #endif
 			bufPos=0;           // Reset to start of buffer
-			token = strtok_r(buffer,delim,&last);   // Search for command at start of buffer
-			if (token == NULL) return; 
-			matched=false; 
+			token = strtok_r(buffer,delim,&last);
+			if (token == NULL) return;
+
+			// Skip optional "C:" prefix sent by the app
+			if ((token[0] == 'C' || token[0] == 'c') && token[1] == ':')
+  				token += 2;
+					matched=false; 
 			for (i=0; i<numCommand; i++)
                         {
 				#ifdef SERIALCOMMANDDEBUG
@@ -98,7 +102,7 @@ void SerialCommand::readSerial()
 				serial->println("]");
 				#endif
 				// Compare the found command against the list of known commands for a match
-				if (strncmp(token,CommandList[i].command,SERIALCOMMANDBUFFER) == 0) 
+				if (strncasecmp(token,CommandList[i].command,SERIALCOMMANDBUFFER) == 0)  
 				{
 					#ifdef SERIALCOMMANDDEBUG
 					serial->print("Matched Command: "); 
