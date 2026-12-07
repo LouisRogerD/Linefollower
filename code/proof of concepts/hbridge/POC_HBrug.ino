@@ -3,15 +3,15 @@
 // 3) Achteruit: langzaam -> volle snelheid (0 -> 255)
 // 4) 1 seconde pauze, dan opnieuw
 
-const int PIN_AIN1 = 7;
-const int PIN_AIN2 = 8;
+const int PIN_AIN1 = 9;
+const int PIN_AIN2 = 10;
 const int PIN_PWMA = 11;
 
-const int PIN_BIN1 = 9;
-const int PIN_BIN2 = 10;
+const int PIN_BIN1 = 7;
+const int PIN_BIN2 = 6;
 const int PIN_PWMB = 5;
 
-const int PIN_STBY = 6;
+const int PIN_STBY = 8;
 
 const int STEP = 5;
 const int STEP_DELAY = 25;
